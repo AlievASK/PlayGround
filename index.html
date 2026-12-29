@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Ghost Traffic</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">G</span><span>GHOST <b>TRAFFIC</b></span></div>
+      <div class="run-stats">
+        <span>RUN <strong id="runNumber">01</strong></span>
+        <span>GHOSTS <strong id="ghostCount">0</strong></span>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="left-panel">
+        <div class="panel-block">
+          <div class="eyebrow">BEST DISTANCE</div>
+          <div class="distance" id="bestDistance">0<small>m</small></div>
+        </div>
+        <div class="panel-block lives-block">
+          <div class="eyebrow">LIVES</div>
+          <div id="lives">● ● ●</div>
+        </div>
+        <button class="reset-btn" id="resetBtn" type="button">RESET GHOSTS</button>
+      </aside>
+
+      <div class="board-wrap">
+        <canvas id="game" width="960" height="640" aria-label="Ghost Traffic Frogger game"></canvas>
+        <div class="mobile-controls" aria-label="Movement controls">
+          <button data-dir="left" aria-label="Move left">‹</button>
+          <button data-dir="up" aria-label="Move up">↑</button>
+          <button data-dir="down" aria-label="Move down">↓</button>
+          <button data-dir="right" aria-label="Move right">›</button>
+        </div>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="overlay-kicker" id="overlayKicker">PAST RUNS LIVE ON</div>
+            <h1 id="overlayTitle">CROSS THE ROAD</h1>
+            <p id="overlayText">Every car remembers a frog that came before you.</p>
+            <button id="startBtn" type="button">START RUN</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-panel">
+        <div class="eyebrow">FIELD RECORD</div>
+        <div id="ghostList" class="ghost-list"></div>
+      </aside>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
